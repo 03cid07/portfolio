@@ -2997,3 +2997,61 @@ section,
   background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
   color: #fff;
 }
+
+/* Custom: parallelogram hero image, button and floating cards */
+.hero .hero-image .image-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translate(22px, 22px);
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  background: linear-gradient(135deg, var(--accent-color), transparent 70%);
+  opacity: 0.55;
+  z-index: 0;
+}
+.hero .hero-image .image-wrapper img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  border-radius: 0;
+  box-shadow: none;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  transition: transform 0.5s ease;
+}
+.hero .hero-image .image-wrapper img:hover {
+  transform: scale(1.03);
+}
+.hero .hero-image .floating-elements {
+  z-index: 2;
+}
+.hero .hero-image .floating-elements .floating-card {
+  border-radius: 0;
+  box-shadow: none;
+  background: #141414;
+  padding: 14px 30px;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+.hero .hero-actions .btn {
+  border: none;
+  border-radius: 0;
+  padding: 15px 46px;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+}
+.hero .hero-actions .btn.btn-primary {
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
+}
+.hero .hero-actions .btn.btn-primary:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), #fff 15%), var(--accent-color));
+  transform: translateY(-3px);
+}
+@media (max-width: 576px) {
+  .hero .hero-image .image-wrapper::before {
+    transform: translate(8px, 8px);
+  }
+  .hero .hero-image {
+    margin-bottom: 10px;
+  }
+}
