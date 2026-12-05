@@ -3055,3 +3055,24 @@ section,
     margin-bottom: 10px;
   }
 }
+
+/* Custom: hero paragraph */
+.hero .hero-content p {
+  max-width: 540px;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 4px 0 4px 22px;
+  margin-bottom: 2rem;
+  border-left: 3px solid var(--accent-color);
+  border-image: linear-gradient(180deg, var(--accent-color), transparent) 1;
+}
+@media (max-width: 576px) {
+  .hero .hero-content p {
+    border: none;
+    padding: 0 6px;
+  }
+  .hero .hero-actions {
+    align-items: center;
+  }
+}
