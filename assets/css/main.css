@@ -2970,3 +2970,30 @@ section,
   border: 1px solid rgba(255, 255, 255, 0.15);
   color: rgba(255, 255, 255, 0.75);
 }
+
+/* Custom: nicer portfolio filter buttons */
+.portfolio .portfolio-filters {
+  gap: 8px;
+  margin-bottom: 45px;
+}
+.portfolio .portfolio-filters li {
+  padding: 11px 34px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-radius: 0;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  background: #1d1d1d;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.portfolio .portfolio-filters li:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.portfolio .portfolio-filters li.filter-active {
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
+  color: #fff;
+}
