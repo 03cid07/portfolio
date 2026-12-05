@@ -3107,3 +3107,38 @@ section,
     letter-spacing: 4px;
   }
 }
+
+/* Custom: centered parallelogram navigation (desktop) */
+@media (min-width: 1200px) {
+  .header .container {
+    justify-content: center !important;
+  }
+  .navmenu > ul > li {
+    padding: 12px 4px;
+  }
+  .navmenu > ul > li:last-child {
+    padding-right: 4px;
+  }
+  .navmenu > ul > li > a,
+  .navmenu > ul > li > a:focus {
+    padding: 11px 32px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .navmenu > ul > li > a:before {
+    display: none;
+  }
+  .navmenu > ul > li > a:hover {
+    background: color-mix(in srgb, var(--accent-color), transparent 70%);
+    color: #fff;
+  }
+  .navmenu > ul > li > a.active {
+    background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
+    color: #fff;
+  }
+}
