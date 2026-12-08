@@ -202,3 +202,12 @@
   });
 
 })();
+/**
+ * Hero strip: start so 3 cards are full and the 2 on the edges are half hidden
+ */
+window.addEventListener('load', function () {
+  const strip = document.getElementById('heroStrip');
+  if (!strip) return;
+  const card = strip.querySelector('.strip-card');
+  strip.scrollLeft = card.offsetWidth * 0.5;
+});
