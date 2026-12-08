@@ -283,3 +283,50 @@
   });
   window.addEventListener('load', relayout);
 })();
+
+/* Hero strip: click the centre card to open its section in the portfolio page */
+(function () {
+  var strip = document.getElementById('heroStrip');
+  if (!strip) return;
+  var map = null;
+  var fileOf = function (u) { try { return decodeURIComponent(u.split('#')[0]).split('/').pop(); } catch (e) { return u; } };
+
+  fetch('portfolio.html').then(function (r) { return r.text(); }).then(function (t) {
+    var doc = new DOMParser().parseFromString(t, 'text/html');
+    map = {};
+    doc.querySelectorAll('.portfolio-item').forEach(function (it) {
+      var m = it.querySelector('video, img'); if (!m) return;
+      var f = (it.className.match(/filter-([\w-]+)/) || [])[1];
+      var k = fileOf(m.getAttribute('src') || '');
+      if (f && !map[k]) map[k] = f;
+    });
+  }).catch(function () {});
+
+  var downX = 0;
+  strip.addEventListener('pointerdown', function (e) { downX = e.clientX; }, true);
+
+  strip.querySelectorAll('.strip-card').forEach(function (card) {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function (e) {
+      if (Math.abs(e.clientX - downX) > 10) return;      // it was a swipe, not a click
+      if (card.style.zIndex !== '3') return;              // side card: let the carousel bring it to the centre
+      var m = card.querySelector('video, img');
+      var f = m && map ? map[fileOf(m.getAttribute('src') || '')] : null;
+      window.location.href = 'portfolio.html' + (f ? '#' + f : '');
+    });
+  });
+})();
+
+/* Portfolio page: open the filter named in the URL hash (e.g. portfolio.html#final) */
+(function () {
+  var h = location.hash.slice(1);
+  var c = document.querySelector('.isotope-container');
+  if (!h || !c) return;
+  var li = document.querySelector('.isotope-filters li[data-filter=".filter-' + h + '"]');
+  if (!li) return;
+  var tries = 0;
+  (function t() {
+    if (window.Isotope && Isotope.data(c)) { li.click(); }
+    else if (tries++ < 40) { setTimeout(t, 100); }
+  })();
+})();
