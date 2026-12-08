@@ -3142,3 +3142,34 @@ section,
     color: #fff;
   }
 }
+
+/* Custom: slanted tab buttons */
+.slant-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 30px;
+  list-style: none;
+}
+.slant-tabs li {
+  padding: 11px 34px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+  background: #1d1d1d;
+  color: rgba(255, 255, 255, 0.7);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.slant-tabs li:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 70%);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.slant-tabs li.active {
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
+  color: #fff;
+}
