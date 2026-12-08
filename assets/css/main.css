@@ -3203,7 +3203,7 @@ section,
 .hero-strip .strip-card {
   position: relative;
   flex: 0 0 25%;
-  aspect-ratio: 3 / 5;
+  aspect-ratio: 3 / 4;
   scroll-snap-align: center;
   background: #141414;
   clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
@@ -3242,4 +3242,30 @@ section,
   .hero-strip .strip-card span {
     font-size: 0.68rem;
   }
+}
+
+/* Custom: hero carousel (1 big center, 2 half-hidden sides, auto-swapping) */
+.hero-strip {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1 / 0.85;
+  scroll-snap-type: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.hero-strip .strip-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  flex: none;
+  width: 56%;
+  scroll-snap-align: none;
+  will-change: transform;
+  transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.8s ease, filter 0.8s ease;
+}
+
+/* Custom: bigger carousel, keep Code tag clear of the text */
+.hero .hero-image .floating-elements .floating-card.code {
+  left: -6%;
 }
