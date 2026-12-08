@@ -3173,3 +3173,10 @@ section,
   background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 35%));
   color: #fff;
 }
+
+/* Video thumbnails in portfolio cards */
+.portfolio .portfolio-card .portfolio-img video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
