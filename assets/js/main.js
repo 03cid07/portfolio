@@ -265,3 +265,21 @@
   layout();
   start();
 })();
+
+/* Portfolio video fix: retry play + relayout isotope */
+(function () {
+  var c = document.querySelector('.isotope-container');
+  if (!c) return;
+  var relayout = function () {
+    var iso = window.Isotope && Isotope.data(c);
+    if (iso) iso.layout();
+  };
+  c.querySelectorAll('video').forEach(function (v) {
+    v.muted = true;
+    v.addEventListener('loadedmetadata', relayout);
+    v.addEventListener('loadeddata', relayout);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+  window.addEventListener('load', relayout);
+})();
