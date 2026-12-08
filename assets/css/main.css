@@ -3280,4 +3280,6 @@ section,
 }
 .portfolio .portfolio-card:hover .portfolio-img video { transform: scale(1.08); }
 /* Hero strip cards are clickable */
-.hero-strip .strip-card { cursor: pointer; }
+.hero-strip .strip-card { cursor: inherit; }
+.hero-strip { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.hero-strip img, .hero-strip video { -webkit-user-drag: none; user-drag: none; }

@@ -306,7 +306,6 @@
   strip.addEventListener('pointerdown', function (e) { downX = e.clientX; }, true);
 
   strip.querySelectorAll('.strip-card').forEach(function (card) {
-    card.style.cursor = 'pointer';
     card.addEventListener('click', function (e) {
       if (Math.abs(e.clientX - downX) > 10) return;      // it was a swipe, not a click
       if (card.style.zIndex !== '3') return;              // side card: let the carousel bring it to the centre
@@ -329,4 +328,24 @@
     if (window.Isotope && Isotope.data(c)) { li.click(); }
     else if (tries++ < 40) { setTimeout(t, 100); }
   })();
+})();
+
+/* Hero strip: only the centre card is clickable; side cards are swipe-only */
+(function () {
+  var strip = document.getElementById('heroStrip');
+  if (!strip) return;
+  var isCentre = function (el) { var c = el.closest('.strip-card'); return !!c && c.style.zIndex === '3'; };
+
+  // block the carousel's "click a side card to centre it" behaviour
+  strip.addEventListener('click', function (e) {
+    if (!isCentre(e.target)) e.stopPropagation();
+  }, true);
+
+  // pointer cursor on the centre card only
+  strip.addEventListener('mousemove', function (e) {
+    strip.style.cursor = isCentre(e.target) ? 'pointer' : 'grab';
+  });
+
+  // stop native image drag so mouse swiping works
+  strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
