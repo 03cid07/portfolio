@@ -203,11 +203,65 @@
 
 })();
 /**
- * Hero strip: start so 3 cards are full and the 2 on the edges are half hidden
+ * Hero carousel: 1 big card in the middle, 2 half-hidden on the sides, auto-swapping
  */
-window.addEventListener('load', function () {
+(function () {
   const strip = document.getElementById('heroStrip');
   if (!strip) return;
-  const card = strip.querySelector('.strip-card');
-  strip.scrollLeft = card.offsetWidth * 0.5;
-});
+  const cards = Array.prototype.slice.call(strip.querySelectorAll('.strip-card'));
+  const n = cards.length;
+  let cur = 0;
+  let timer = null;
+
+  function layout() {
+    const W = strip.clientWidth;
+    cards.forEach(function (c, i) {
+      let d = (((i - cur) % n) + n) % n;
+      if (d > n / 2) d -= n;
+      const a = Math.abs(d);
+      const sign = d < 0 ? -1 : 1;
+      const x = a === 0 ? 0 : a === 1 ? sign * W * 0.5 : sign * W * 0.85;
+      const s = a === 0 ? 1 : 0.8;
+      c.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) scale(' + s + ')';
+      c.style.zIndex = a === 0 ? 3 : a === 1 ? 2 : 1;
+      c.style.opacity = a <= 1 ? 1 : 0;
+      c.style.filter = a === 0 ? 'none' : 'brightness(0.55)';
+      c.style.pointerEvents = a <= 1 ? 'auto' : 'none';
+    });
+  }
+
+  function go(i) {
+    cur = ((i % n) + n) % n;
+    layout();
+  }
+
+  function start() {
+    stop();
+    timer = setInterval(function () { go(cur + 1); }, 3000);
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+    timer = null;
+  }
+
+  cards.forEach(function (c, i) {
+    c.addEventListener('click', function () { go(i); start(); });
+  });
+
+  let startX = null;
+  strip.addEventListener('pointerdown', function (e) { startX = e.clientX; });
+  strip.addEventListener('pointerup', function (e) {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 30) { go(cur + (dx < 0 ? 1 : -1)); start(); }
+  });
+  strip.addEventListener('mouseenter', stop);
+  strip.addEventListener('mouseleave', start);
+
+  window.addEventListener('resize', layout);
+  strip.scrollLeft = 0;
+  layout();
+  start();
+})();
