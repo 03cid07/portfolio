@@ -3391,3 +3391,10 @@ section,
     background: color-mix(in srgb, var(--accent-color), transparent 88%);
   }
 }
+/* Custom: touch screens - hide the + badge, tapping the card image opens it */
+@media (hover: none) {
+  .portfolio .portfolio-card .portfolio-img .portfolio-overlay a {
+    opacity: 0;
+    box-shadow: none;
+  }
+}
