@@ -349,3 +349,12 @@
   // stop native image drag so mouse swiping works
   strip.addEventListener('dragstart', function (e) { e.preventDefault(); });
 })();
+/* Mobile nav: tap the dark area outside the menu to close it */
+(function () {
+  var nav = document.querySelector('.navmenu');
+  var btn = document.querySelector('.mobile-nav-toggle');
+  if (!nav || !btn) return;
+  nav.addEventListener('click', function (e) {
+    if (e.target === nav && document.body.classList.contains('mobile-nav-active')) btn.click();
+  });
+})();

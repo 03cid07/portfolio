@@ -3353,3 +3353,41 @@ section,
   .portfolio .portfolio-card .portfolio-info { padding: 18px 34px 22px 30px; }
   .portfolio .portfolio-card .portfolio-info h4 { font-size: 1.1rem; }
 }
+/* Custom: mobile navigation */
+@media (max-width: 1199px) {
+  .header .container { justify-content: flex-end !important; }
+
+  .mobile-nav-toggle {
+    padding: 8px;
+    margin-right: 0;
+    font-size: 28px;
+  }
+  .mobile-nav-active .mobile-nav-toggle {
+    top: 0;
+    right: 12px;
+    padding: 8px;
+  }
+
+  .navmenu ul {
+    inset: 76px 16px auto 16px;
+    padding: 8px 0;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+    border-top: 3px solid var(--accent-color);
+  }
+  .navmenu ul li a,
+  .navmenu ul li a:focus {
+    padding: 15px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-left: 3px solid transparent;
+  }
+  .navmenu ul li a.active,
+  .navmenu ul li a.active:focus {
+    color: #fff;
+    border-left-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  }
+}
