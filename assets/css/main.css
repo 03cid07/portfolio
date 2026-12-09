@@ -3283,3 +3283,33 @@ section,
 .hero-strip .strip-card { cursor: inherit; }
 .hero-strip { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .hero-strip img, .hero-strip video { -webkit-user-drag: none; user-drag: none; }
+/* Custom: keep floating cards (Design / Code / Ideas) visible on phones */
+@media (max-width: 992px) {
+  .hero { overflow-x: clip; }
+  .hero .hero-image .floating-elements .floating-card {
+    display: flex;
+    padding: 8px 18px;
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+  .hero .hero-image .floating-elements .floating-card i {
+    font-size: 1rem;
+  }
+  .hero .hero-image .floating-elements .floating-card.design {
+    top: 4%;
+    right: 2%;
+    left: auto;
+  }
+  .hero .hero-image .floating-elements .floating-card.code {
+    top: auto;
+    bottom: 24%;
+    left: 2%;
+    right: auto;
+  }
+  .hero .hero-image .floating-elements .floating-card.creativity {
+    top: auto;
+    bottom: 6%;
+    right: 2%;
+    left: auto;
+  }
+}
