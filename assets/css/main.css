@@ -3469,3 +3469,9 @@ section,
     14% 0, 100% 0, 86% 100%, 0 100%, 14% 0,
     calc(14% + 2px) 2px, 2px calc(100% - 2px), calc(86% - 2px) calc(100% - 2px), calc(100% - 2px) 2px, calc(14% + 2px) 2px);
 }
+
+
+/* Same-height numbers in headings */
+h1, h2, h3, h4, h5, h6 {
+  font-variant-numeric: lining-nums;
+}
