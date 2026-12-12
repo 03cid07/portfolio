@@ -3418,3 +3418,40 @@ section,
     display: none;
   }
 }
+
+/* Golden ratio palette: black, silver and gray */
+:root {
+  --accent-color: #c9cdd2;
+  --surface-color: #1d1e1f;
+  --nav-hover-color: #c9cdd2;
+  --nav-dropdown-hover-color: #c9cdd2;
+  --nav-mobile-background-color: #111111;
+}
+.light-background,
+.dark-background {
+  --surface-color: #1d1e1f;
+}
+
+.portfolio .portfolio-card,
+.portfolio .portfolio-card:hover {
+  position: relative;
+  background: #1d1e1f;
+}
+
+/* Slim border that follows the slanted card shape */
+.portfolio .portfolio-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: #c9cdd2;
+  clip-path: polygon(evenodd,
+    9% 0, 100% 0, 91% 100%, 0 100%, 9% 0,
+    calc(9% + 2px) 2px, 2px calc(100% - 2px), calc(91% - 2px) calc(100% - 2px), calc(100% - 2px) 2px, calc(9% + 2px) 2px);
+}
+
+.portfolio .portfolio-card .portfolio-info .portfolio-tags span {
+  border-color: #4d4e50;
+  color: #c9cdd2;
+}
