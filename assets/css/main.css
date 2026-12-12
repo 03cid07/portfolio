@@ -3455,3 +3455,17 @@ section,
   border-color: #4d4e50;
   color: #c9cdd2;
 }
+
+
+/* Slim silver border on the home carousel cards */
+.hero-strip .strip-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: #c9cdd2;
+  clip-path: polygon(evenodd,
+    14% 0, 100% 0, 86% 100%, 0 100%, 14% 0,
+    calc(14% + 2px) 2px, 2px calc(100% - 2px), calc(86% - 2px) calc(100% - 2px), calc(100% - 2px) 2px, calc(14% + 2px) 2px);
+}
